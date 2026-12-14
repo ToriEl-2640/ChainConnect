@@ -20,9 +20,22 @@ ChainConnect is a **Web3-powered social network** that allows users to:
 - **Blockchain**: Solana, Reown AppKit  
 - **Database (Optional)**: MongoDB (for storing metadata)  
 
-## 📦 Setup Instructions  
+## Project status
+Early prototype. Currently implemented: an Express API skeleton (`server/`) with JWT and bcrypt helpers, Solana wallet/balance helpers, and user routes. Not yet implemented: the React client, Reown AppKit login, NFT minting (`scripts/mintNFT.js`, `scripts/deployContracts.js` are placeholders), token gating, and the `loginWithEmailOrSocial` / `createUserProfile` functions that `userController.js` calls (the endpoints currently return HTTP 500).
 
-### **1️⃣ Clone the Repo**  
+## 📦 Setup Instructions
+
+Requires Node.js 18+.
+
 ```sh
-git clone https://github.com/your-username/ChainConnect.git  
-cd ChainConnect  
+git clone https://github.com/ToriEl-2640/ChainConnect.git
+cd ChainConnect/server
+cp .env.example .env   # set JWT_SECRET and SOLANA_RPC
+npm install
+npm start
+```
+
+API routes (mounted under `/api/users`):
+- `POST /login`
+- `POST /profile`
+- `GET /:userId`
